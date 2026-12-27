@@ -1,0 +1,39 @@
+{{ header }}
+<style>
+.bu-return-shell{box-sizing:border-box;padding:48px 16px 60px;display:grid;place-items:center}
+.bu-return-card{width:100%;max-width:520px;overflow:hidden;border:1px solid #e1e5eb;border-radius:18px;background:#fff;color:#18212e;text-align:center;box-shadow:0 8px 30px #1118270c}
+.bu-return-head{padding:24px 24px 20px;background:#18181b;color:#fff}
+.bu-return-brand{display:flex;align-items:center;justify-content:center;gap:9px;font-size:18px;font-weight:750}
+.bu-return-brand img{width:36px;height:36px;display:block;border-radius:9px}
+.bu-return-kicker{display:block;font-size:11px;letter-spacing:.1em;color:#c9cbd2;margin-top:10px}
+.bu-return-body{padding:30px 28px 26px}
+.bu-return-icon{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 16px;border-radius:50%;background:#fff4df;color:#94620a}
+.bu-return-card h1{font-size:23px;line-height:1.35;font-weight:700;color:#18212e;margin:0 0 10px}
+.bu-return-copy{color:#526174;font-size:14px;line-height:1.6;margin:0 0 22px}
+.bu-return-warning{padding:13px 16px;background:#fff7df;border:1px solid #ebd59a;border-radius:10px;text-align:left;color:#70490c;font-size:13px;line-height:1.5;margin:0 0 22px}
+.bu-return-warning strong{display:block;font-size:14px;margin-bottom:4px}
+.bu-return-primary{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:46px;border-radius:10px;background:#18181b;color:#fff!important;font-size:14px;font-weight:650;text-decoration:none!important}
+.bu-return-primary:hover{background:#30313a}.bu-return-primary:focus-visible{outline:3px solid #93b4fb;outline-offset:3px}
+.bu-return-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:17px 0 0;font-size:13px}
+.bu-return-links a{color:#526174;text-decoration:underline;text-underline-offset:4px}
+.bu-return-help{color:#64748b;font-size:12px;line-height:1.5;margin:15px 0 0}
+@media(max-width:480px){ .bu-return-shell{padding:24px 12px 36px}.bu-return-body{padding:24px 18px}.bu-return-head{padding:20px 18px}}
+</style>
+<div class="bu-return-shell">
+ <section class="bu-return-card" aria-labelledby="bu-return-title">
+  <header class="bu-return-head">
+   <div class="bu-return-brand"><img src="{{ assets|e('html_attr') }}boltutil-mark.png" width="36" height="36" alt=""><span>BoltUtil</span></div>
+   <span class="bu-return-kicker">PAYMENT STATUS</span>
+  </header>
+  <div class="bu-return-body">
+   <span class="bu-return-icon" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+   <h1 id="bu-return-title">{{ unavailable ? "Unable to retrieve payment status" : "Waiting for payment confirmation" }}</h1>
+   <p class="bu-return-copy">{% if unavailable %}This browser no longer has a valid order reference. If you paid, contact the store to verify your order.{% else %}Your order will be marked paid after BoltUtil verifies the on-chain transaction and sends a signed notification to the store.{% endif %}</p>
+   <div class="bu-return-warning" role="status"><strong>Already transferred funds?</strong>Do not pay again. {% if unavailable %}Contact the merchant to confirm your payment.{% else %}Refresh this page to check the verified status or contact the merchant.{% endif %}</div>
+   <a class="bu-return-primary" href="{{ (unavailable ? contact : refresh)|e('html_attr') }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6m2-6V5m0 6h-6"/></svg>{{ unavailable ? "Contact store" : "Refresh status" }}</a>
+   <div class="bu-return-links">{% if orders %}<a href="{{ orders|e('html_attr') }}">View orders</a>{% endif %}<a href="{{ home|e('html_attr') }}">Return to store</a></div>
+   <p class="bu-return-help">Opening or returning to this page does not confirm payment.</p>
+  </div>
+ </section>
+</div>
+{{ footer }}

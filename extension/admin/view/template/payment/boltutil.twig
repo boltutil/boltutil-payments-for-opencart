@@ -1,0 +1,118 @@
+{{ header }}{{ column_left }}
+<div id="content">
+ <div class="page-header"><div class="container-fluid">
+  <div class="float-end"><button type="submit" form="form-boltutil" class="btn btn-primary"><i class="fa-solid fa-save"></i> Save</button> <a href="{{ back|e }}" class="btn btn-light"><i class="fa-solid fa-reply"></i> Back</a></div>
+  <h1>BoltUtil Payments</h1>
+  <ol class="breadcrumb">{% for b in breadcrumbs %}<li class="breadcrumb-item"><a href="{{ b.href|e }}">{{ b.text|e }}</a></li>{% endfor %}</ol>
+ </div></div>
+ <style>
+ #bu-admin{--bu-border:#dce3ee;--bu-primary:#245ad4;--bu-muted:#60718b;max-width:1260px;color:var(--bs-body-color,#1d293b)}
+ #bu-admin .bu-hero{display:flex;gap:18px;align-items:flex-start;background:#0d1321;color:white;border-radius:16px;padding:24px;margin-bottom:18px}
+ #bu-admin .bu-brand-mark{background:#000;color:#fff;width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:12px} #bu-admin .bu-hero h2{color:white;font-size:24px;margin:4px 0}
+ #bu-admin .bu-hero p{color:#c7d7ea;margin:4px 0} #bu-admin .bu-tag{color:#a7beff;letter-spacing:.14em;font-size:11px;font-weight:800}
+ #bu-admin .bu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:18px}
+ #bu-admin .bu-card{background:var(--bs-body-bg,#fff);border:1px solid var(--bu-border);border-radius:16px;padding:24px;margin-bottom:18px;box-shadow:0 8px 24px #11182709}
+ #bu-admin .bu-grid .bu-card{margin:0;background:#f5f7fb;color:#152033;border-color:#e1e7f2;display:flex;gap:12px;align-items:flex-start} #bu-admin .bu-num{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:#dce8ff;color:#245ad4;font-weight:800;flex:none}
+ #bu-admin h3{font-size:17px;font-weight:600;margin:0 0 9px;color:inherit} #bu-admin h4{font-size:14px;font-weight:600}
+ #bu-admin .bu-sub{color:var(--bu-muted);font-size:13px;line-height:1.5;margin:5px 0 10px}
+ #bu-admin .bu-card label.form-label{font-weight:600;margin-top:8px}
+ #bu-admin .form-control,#bu-admin .form-select{border-radius:8px}
+ /* Keep the same controls and form values; group payment routes by asset. */
+ #bu-admin .bu-routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+ #bu-admin .bu-asset-group{min-width:0;margin-top:20px}
+ #bu-admin .bu-asset-group+.bu-asset-group{border-top:1px solid var(--bu-border);padding-top:20px}
+ #bu-admin .bu-asset-heading{display:flex;align-items:center;gap:9px;margin:0 0 12px;font-size:15px;font-weight:700}
+ #bu-admin .bu-asset-heading img{width:24px;height:24px;border-radius:50%}
+ #bu-admin .bu-asset-heading small{font-weight:400;color:var(--bu-muted);font-size:12px}
+ @media(max-width:1100px){ #bu-admin .bu-routes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ @media(max-width:760px){ #bu-admin .bu-routes{grid-template-columns:1fr}}
+ #bu-admin .bu-route{border:1px solid var(--bu-border);border-radius:10px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0}
+ #bu-admin .bu-route input{cursor:pointer;flex-shrink:0;width:2.1em;height:1.12em;margin:0} #bu-admin .bu-route label{cursor:pointer;display:flex;align-items:center;gap:10px;min-width:0}
+ #bu-admin .bu-route-icon{display:flex;align-items:center;flex:none} #bu-admin .bu-chain{width:30px;height:30px;display:grid;place-items:center;background:white;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px #0001}
+ #bu-admin .bu-chain img{width:100%;height:100%;object-fit:contain} #bu-admin .bu-chain--BEP20{background:#0b0e11} #bu-admin .bu-chain--BEP20 img{width:74%;height:74%} #bu-admin .bu-chain--SOLANA{background:#000}
+ #bu-admin .bu-asset{height:20px;width:20px;margin-left:-8px;border-radius:50%;box-shadow:0 0 0 2px #fff}
+ #bu-admin .bu-settings-heading{background:#131315;color:#fff;border-radius:16px 16px 0 0;margin-bottom:0;padding:22px 28px} #bu-admin .bu-settings-heading h3{font-size:20px;color:#fff;margin-bottom:5px} #bu-admin .bu-settings-heading p{color:#b8bec9;margin:0}
+ #bu-admin .bu-settings-first{border-radius:0 0 16px 16px;margin-top:0}
+ #bu-admin .bu-webhook-box{background:#f0f5ff;border:1px solid #d9e3f6;border-radius:12px;padding:14px 18px;margin-top:18px;color:#18345b}
+ #bu-admin .bu-route:has(input:checked){border-color:#9fbae9;background:#f3f7ff} #bu-admin .bu-route:has(input:focus-visible){outline:2px solid #245ad4;outline-offset:2px}
+ #bu-admin .bu-status.bu-ready{background:#e2f4e9;color:#166534} #bu-admin .bu-status.bu-pending{background:#fff0d4;color:#854d0e}
+ @media(max-width:680px) { #bu-admin .bu-grid{grid-template-columns:1fr} #bu-admin .bu-card{padding:18px} #bu-admin .bu-hero{padding:20px}}
+ #bu-admin .bu-advanced{border-top:1px solid var(--bu-border);margin-top:18px;padding-top:16px}
+ #bu-admin .bu-advanced summary{cursor:pointer;font-weight:600;color:inherit;padding:4px 0;line-height:1.5}
+ #bu-admin .bu-advanced summary small{font-weight:400;color:var(--bu-muted);margin-left:8px}
+ #bu-admin .bu-advanced .bu-advanced-body{padding-top:16px}
+ #bu-admin .bu-warn{border-left:3px solid #daa520;background:#fff7df;color:#714a0c;padding:10px 14px;border-radius:7px}
+ #bu-admin .bu-status{display:inline-flex;border-radius:999px;padding:4px 8px;background:#e8efff;color:#245ad4;font-size:12px}
+ #bu-admin td,#bu-admin th{padding:10px;white-space:nowrap}
+ @media(prefers-color-scheme:dark) { #bu-admin{--bu-border:#394557;--bu-muted:#b6c4db} #bu-admin .bu-grid .bu-sub{color:#59677c} #bu-admin .bu-webhook-box .bu-sub{color:#52627b} #bu-admin .bu-route:has(input:checked){background:#28364a;color:#f5f7fb}}
+ </style>
+ <div class="container-fluid" id="bu-admin">
+  <div class="bu-hero"><span class="bu-brand-mark" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></span><div>
+    <span class="bu-tag">BOLTUTIL · OPENCART</span>
+    <h2>Accept stablecoins with BoltUtil</h2><p>Customers pay OpenCart orders through BoltUtil Hosted Checkout. Funds go directly to your configured wallet. Verified on-chain payments update the order automatically.</p>
+  </div></div>
+  <div class="bu-grid">
+   <div class="bu-card"><div class="bu-num">1</div><div><h3>Create an account</h3><p class="bu-sub">Register at <a href="https://boltutil.com" target="_blank" rel="noopener">boltutil.com</a>.</p></div></div>
+   <div class="bu-card"><div class="bu-num">2</div><div><h3>Add receiving wallets</h3><p class="bu-sub">Enable the token and network combinations that fit your store.</p></div></div>
+   <div class="bu-card"><div class="bu-num">3</div><div><h3>Connect your API</h3><p class="bu-sub">Create an API key and signing secret, then configure the callback.</p></div></div>
+   <div class="bu-card"><div class="bu-num">4</div><div><h3>Test and launch</h3><p class="bu-sub">Select statuses, enable payments, save and test one USD order.</p></div></div>
+  </div>
+  {% if base_currency != 'USD' %}<div class="bu-warn mb-3">This preview supports a USD base currency and USD checkout only. Current store currency: {{ base_currency|e }}.</div>{% endif %}
+  <div class="bu-settings-heading"><h3>Payment settings</h3><p>Configure your merchant credentials and supported networks. OpenCart retains its native settings and payment records.</p></div>
+  <form id="form-boltutil" action="{{ save|e('html_attr') }}" method="post" data-oc-toggle="ajax">
+   <div class="bu-card bu-settings-first">
+    <h3>Connection settings <span class="bu-status {{ configured ? 'bu-ready' : 'bu-pending' }}">{{ configured ? 'Credentials saved' : 'Not configured' }}</span></h3>
+    <label class="form-label" for="bu-key">Live API key</label>
+    <input type="password" id="bu-key" name="payment_boltutil_api_key" autocomplete="new-password" value="" placeholder="bt_live_…" class="form-control">
+    <label class="form-label" for="bu-secret">Webhook signing secret</label>
+    <input type="password" id="bu-secret" name="payment_boltutil_webhook_secret" autocomplete="new-password" value="" placeholder="whsec_…" class="form-control">
+    <p class="bu-sub">Existing credentials are never displayed. Leave blank to keep saved credentials. Encrypted in the settings database; back up the private server key separately.</p>
+    <div class="bu-webhook-box"><label class="form-label" for="bu-callback">Webhook callback URL</label>
+    <div class="input-group"><input id="bu-callback" class="form-control" type="text" readonly value="{{ callback|e('html_attr') }}"><button type="button" class="btn btn-outline-secondary" onclick="document.getElementById('bu-callback').select(); if(navigator.clipboard){navigator.clipboard.writeText(document.getElementById('bu-callback').value).catch(function(){});}">Copy</button></div>
+    <p class="bu-sub">Configure the HTTPS endpoint in your BoltUtil merchant dashboard. Do not expose administrative routes.</p></div>
+   </div>
+   <div class="bu-card">
+    <h3>Accepted tokens and networks</h3><p class="bu-sub">Enable routes that have a receiving wallet in your BoltUtil account. Customers select a route before creating a payment.</p>
+    {% set chain_files = {'TRC20':'tron.png','ERC20':'ethereum.png','BEP20':'bnb-chain.svg','POLYGON':'polygon.svg','SOLANA':'solana.png','BASE':'base.svg'} %}
+    {% for asset,asset_name in {'USDT':'Tether','USDC':'USD Coin'} %}
+    <section class="bu-asset-group" aria-labelledby="bu-group-{{ asset|lower }}">
+      <h4 class="bu-asset-heading" id="bu-group-{{ asset|lower }}"><img alt="" src="{{ assets|e('html_attr') }}tokens/{{ asset|lower }}.svg"><span>{{ asset }}</span><small>{{ asset_name }}</small></h4>
+      <div class="bu-routes">
+      {% for value,label in routes %}{% set parts = value|split(':') %}{% if parts[0] == asset %}
+        {% set route_id = 'bu-route-' ~ asset|lower ~ '-' ~ parts[1]|lower %}
+        <div class="form-check form-switch bu-route">
+          <label class="form-check-label" for="{{ route_id|e('html_attr') }}"><span class="bu-route-icon" aria-hidden="true"><span class="bu-chain bu-chain--{{ parts[1]|e('html_attr') }}"><img alt="" src="{{ assets|e('html_attr') }}chains/{{ chain_files[parts[1]]|e('html_attr') }}"></span><img class="bu-asset" alt="" src="{{ assets|e('html_attr') }}tokens/{{ parts[0]|lower|e('html_attr') }}.svg"></span><span>{{ label|e }}</span></label>
+          <input class="form-check-input" id="{{ route_id|e('html_attr') }}" type="checkbox" name="payment_boltutil_routes[]" value="{{ value|e('html_attr') }}"{% if value in selected %} checked{% endif %}>
+        </div>
+      {% endif %}{% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+   </div>
+   <div class="bu-card">
+    <h3>Payment availability</h3><p class="bu-sub">Enable stablecoin payments at checkout.</p>
+    <div class="row g-3">
+     <div class="col-lg-6"><label class="form-label" for="bu-enabled">Gateway status</label><select id="bu-enabled" name="payment_boltutil_status" class="form-select"><option value="0"{% if not enabled %} selected{% endif %}>Disabled</option><option value="1"{% if enabled %} selected{% endif %}>Enabled</option></select></div>
+    </div>
+    {% set pending_valid = false %}{% for s in pending_choices %}{% if pending and pending == s.order_status_id %}{% set pending_valid = true %}{% endif %}{% endfor %}
+    {% set paid_valid = false %}{% for s in paid_choices %}{% if paid and paid == s.order_status_id %}{% set paid_valid = true %}{% endif %}{% endfor %}
+    <details class="bu-advanced"{% if not configured or not pending_valid or not paid_valid or pending == paid %} open{% endif %}>
+     <summary>Advanced settings <small>Order status &amp; sort order</small></summary>
+     <div class="bu-advanced-body row g-3">
+     <div class="col-lg-6"><label class="form-label" for="bu-pending">Awaiting payment</label><select id="bu-pending" name="payment_boltutil_pending_status_id" class="form-select"><option value="0">Choose a non-fulfilling status</option>{% for s in pending_choices %}<option value="{{ s.order_status_id }}"{% if pending == s.order_status_id %} selected{% endif %}>{{ s.name|e }}</option>{% endfor %}</select><p class="bu-sub">Before the payment is verified. No downloads or fulfillment.</p></div>
+     <div class="col-lg-6"><label class="form-label" for="bu-paid">Verified payment</label><select id="bu-paid" name="payment_boltutil_paid_status_id" class="form-select"><option value="0">Choose processing or complete</option>{% for s in paid_choices %}<option value="{{ s.order_status_id }}"{% if paid == s.order_status_id %} selected{% endif %}>{{ s.name|e }}</option>{% endfor %}</select><p class="bu-sub">Uses OpenCart native order history and fulfillment. For physical goods, Processing is normally appropriate; digital download stores may choose Complete.</p></div>
+     <div class="col-lg-6"><label class="form-label" for="bu-sort">Sort order</label><input id="bu-sort" class="form-control" type="number" min="0" max="999" name="payment_boltutil_sort_order" value="{{ sort_order }}"></div>
+     </div>
+    <p class="bu-warn mt-3 mb-0">A signed, independently verified payment is required before an order can enter the configured paid status. Do not manually clear unresolved or expired payment records.</p>
+    </details>
+   </div>
+   <div class="bu-card"><button type="submit" class="btn btn-primary">Save settings</button></div>
+  </form>
+  <div class="bu-card"><h3>Recent payment records</h3><p class="bu-sub">Latest 15 payment intents for the default store. APPLYING requires verification of the native order receipt before any repeat action.</p>
+   <div class="table-responsive"><table class="table table-hover"><thead><tr><th>Order</th><th>Token</th><th>Network</th><th>Remote status</th><th>Native state</th><th>Updated UTC</th></tr></thead>
+   <tbody>{% for r in recent %}<tr><td>#{{ r.order_id }}</td><td>{{ r.token|e }}</td><td>{{ r.network|e }}</td><td>{{ r.remote_status|e }}</td><td>{{ r.state|e }}</td><td>{{ r.updated_at|e }}</td></tr>{% else %}<tr><td colspan="6">No payment records yet.</td></tr>{% endfor %}</tbody></table></div>
+  </div>
+  <div class="bu-card"><h3>Need help?</h3><p><a href="https://boltutil.com/developer-docs" target="_blank" rel="noopener">Developer documentation</a> · <a href="mailto:support@boltutil.com">Contact support</a> · <a href="https://t.me/boltutil_developers" target="_blank" rel="noopener">Developer community</a></p></div>
+ </div>
+</div>
+{{ footer }}

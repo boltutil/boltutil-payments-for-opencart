@@ -1,0 +1,6 @@
+dist/
+.env
+*.log
+*.sqlite*
+.DS_Store
+dev-runtime/

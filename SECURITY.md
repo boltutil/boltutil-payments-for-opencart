@@ -1,0 +1,3 @@
+Report vulnerabilities privately to support@boltutil.com. Never post actual signing secrets, API keys, checkout URLs, or live wallet/account data in GitHub issues.
+
+Version 1.0.0 was tested with OpenCart 4.1.0.4 and PHP 8.3 in a private staging store. Verify your own store configuration before going live. Keep the storage encryption key owner-readable only and back it up securely; deleting it prevents stored credentials from being decrypted. Keep admin access private. Callback paths must be HTTPS with signatures enabled; never disable certificate checks. An unresolved payment is not cleared merely because it expired. APPLYING without a native receipt requires reconciliation by staff, not blind retransmission. Reinstalling does not drop the payment intention table.

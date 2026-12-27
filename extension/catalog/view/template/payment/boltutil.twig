@@ -1,0 +1,30 @@
+{# Only this gateway's native checkout entry. Theme and cart totals stay untouched. #}
+<style>
+.bu-payment-entry{margin:20px 0 6px;box-sizing:border-box;text-align:left;border:1px solid #dce2ea;border-radius:14px;background:#fff;padding:18px;color:#18212e;box-shadow:0 4px 18px rgba(21,31,50,.05)}
+.bu-payment-entry .bu-entry-head{display:flex;align-items:center;gap:12px}
+.bu-payment-entry .bu-entry-mark{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;background:#18181b;border-radius:11px;color:#fff}
+.bu-payment-entry .bu-entry-mark svg{display:block}
+.bu-payment-entry .bu-entry-title{flex:1;min-width:0}
+.bu-payment-entry .bu-entry-title strong{display:block;font-size:15px;font-weight:700;line-height:1.35;margin-bottom:2px}
+.bu-payment-entry .bu-entry-title small{display:block;color:#64748b;font-size:12px;line-height:1.4}
+.bu-payment-entry .bu-entry-tokens{display:flex;align-items:center;gap:5px;flex:none}
+.bu-payment-entry .bu-entry-tokens img{display:block;width:26px;height:26px;object-fit:contain}
+.bu-payment-entry .bu-entry-desc{font-size:13px;line-height:1.55;color:#526174;margin:15px 0}
+.bu-payment-entry .bu-entry-button{display:flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;width:100%;min-height:46px;background:#18181b;border:1px solid #18181b;border-radius:9px;color:#fff;font-weight:600;font-size:14px;text-decoration:none;transition:background .16s ease}
+.bu-payment-entry .bu-entry-button:hover{background:#30313a;color:#fff;text-decoration:none}
+.bu-payment-entry .bu-entry-button:focus-visible{outline:3px solid #93b4fb;outline-offset:3px}
+.bu-payment-entry .bu-entry-footer{display:flex;gap:6px;align-items:center;justify-content:center;margin:11px 0 0;font-size:11px;color:#64748b;line-height:1.4;text-align:center}
+.bu-payment-entry .bu-entry-footer svg{flex:none}
+@media(max-width:420px){ .bu-payment-entry{padding:14px}.bu-payment-entry .bu-entry-mark{width:36px;height:36px;flex-basis:36px}.bu-payment-entry .bu-entry-tokens img{width:23px;height:23px}}
+@media(prefers-reduced-motion:reduce){ .bu-payment-entry .bu-entry-button{transition:none}}
+</style>
+<section class="bu-payment-entry" aria-label="BoltUtil stablecoin payment">
+  <div class="bu-entry-head">
+    <span class="bu-entry-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></span>
+    <div class="bu-entry-title"><strong>Pay with stablecoins</strong><small>USDT &amp; USDC · BoltUtil</small></div>
+    <div class="bu-entry-tokens" aria-hidden="true"><img src="{{ assets|e('html_attr') }}tokens/usdt.svg" width="26" height="26" alt=""><img src="{{ assets|e('html_attr') }}tokens/usdc.svg" width="26" height="26" alt=""></div>
+  </div>
+  <p class="bu-entry-desc">Choose your token and network on the next page, then connect your wallet or transfer manually.</p>
+  <a class="bu-entry-button" href="{{ selection|e('html_attr') }}">Choose token &amp; network <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+  <p class="bu-entry-footer"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/></svg>Payment verified on-chain by BoltUtil</p>
+</section>

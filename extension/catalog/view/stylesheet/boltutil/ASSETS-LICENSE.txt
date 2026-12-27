@@ -1,0 +1,18 @@
+BoltUtil WHMCS checkout assets
+
+The lightning lockup, layout, CSS and local switching script are BoltUtil
+source under GPL-2.0-or-later. The lockup reuses BoltUtilLogo.vue's path.
+
+All eight token/network images are unmodified copies of the exact files used
+by the current BoltUtil frontend's payment/ChainAssetIcon.vue and
+utils/stablecoinIcons.ts. No image was searched for, generated, redrawn,
+recolored or downloaded for this module. sources.json records each original
+project path and SHA-256. CSS follows the original component's circular
+canvas, background, inner scale and side-by-side token overlap.
+
+Original provenance notices remain in chains/ASSETS-NOTICE.txt,
+chains/official-sources.json and tokens/project-sources.json. Brand images
+retain their original owners' rights and usage terms; the source-code GPL
+grant does not relicense them. Coin/network marks identify supported routes
+and do not imply partnership or endorsement. Follow the original notices
+when preparing any public distribution.

@@ -1,0 +1,40 @@
+{{ header }}
+<style>
+.bu-success-shell{box-sizing:border-box;padding:48px 16px 60px;display:grid;place-items:center}
+.bu-success-card{width:100%;max-width:520px;overflow:hidden;border:1px solid #e1e5eb;border-radius:18px;background:#fff;color:#18212e;text-align:center;box-shadow:0 8px 30px #1118270c}
+.bu-success-head{padding:24px 24px 20px;background:#18181b;color:#fff}
+.bu-success-brand{display:flex;align-items:center;justify-content:center;gap:9px;font-size:18px;font-weight:750}
+.bu-success-brand img{width:36px;height:36px;display:block;border-radius:9px}
+.bu-success-kicker{display:block;font-size:11px;letter-spacing:.1em;color:#c9cbd2;margin-top:10px}
+.bu-success-body{padding:30px 28px 26px}
+.bu-success-icon{display:grid;place-items:center;width:62px;height:62px;margin:0 auto 16px;border-radius:50%;background:#e6f6ec;color:#16824c}
+.bu-success-card h1{font-size:24px;line-height:1.35;font-weight:700;color:#18212e;margin:0 0 10px}
+.bu-success-copy{color:#526174;font-size:14px;line-height:1.6;margin:0 0 22px}
+.bu-success-receipt{border:1px solid #e1e5eb;border-radius:12px;text-align:left;padding:4px 16px;margin:0 0 20px}
+.bu-success-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;font-size:13px;color:#526174}
+.bu-success-row+.bu-success-row{border-top:1px solid #edf0f3}.bu-success-row strong{color:#18212e;text-align:right}
+.bu-success-badge{font-weight:600;color:#167647;background:#e6f6ec;padding:5px 9px;border-radius:999px;font-size:12px}
+.bu-success-primary{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:46px;border-radius:10px;background:#18181b;color:#fff!important;font-size:14px;font-weight:650;text-decoration:none!important}
+.bu-success-primary:hover{background:#30313a}.bu-success-primary:focus-visible{outline:3px solid #93b4fb;outline-offset:3px}
+.bu-success-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:17px 0 0;font-size:13px}
+.bu-success-links a{color:#526174;text-decoration:underline;text-underline-offset:4px}
+.bu-success-help{color:#64748b;font-size:12px;line-height:1.5;margin:15px 0 0}
+@media(max-width:480px){ .bu-success-shell{padding:24px 12px 36px}.bu-success-body{padding:24px 18px}.bu-success-head{padding:20px 18px}}
+</style>
+<div class="bu-success-shell"><section class="bu-success-card" aria-labelledby="bu-success-title">
+ <header class="bu-success-head"><div class="bu-success-brand"><img src="{{ assets|e('html_attr') }}boltutil-mark.png" width="36" height="36" alt="">BoltUtil</div><span class="bu-success-kicker">PAYMENT STATUS</span></header>
+ <div class="bu-success-body">
+  <span class="bu-success-icon" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.2 2.4 2.4 5.3-5.3"/></svg></span>
+  <h1 id="bu-success-title">Payment confirmed</h1><p class="bu-success-copy">Thank you! Your payment has been verified on-chain and your order has been updated.</p>
+  <div class="bu-success-receipt">
+   <div class="bu-success-row"><span>Order</span><strong>#{{ receipt.order_id|e }}</strong></div>
+   <div class="bu-success-row"><span>Amount paid</span><strong>{{ receipt.amount|e }} {{ receipt.token|e }}</strong></div>
+   <div class="bu-success-row"><span>Network</span><strong>{{ receipt.network|e }}</strong></div>
+   <div class="bu-success-row"><span>Payment status</span><span class="bu-success-badge">Confirmed</span></div>
+  </div>
+  <a class="bu-success-primary" href="{{ home|e('html_attr') }}">Return to store →</a>
+  <div class="bu-success-links">{% if orders %}<a href="{{ orders|e('html_attr') }}">View orders</a>{% endif %}<a href="{{ contact|e('html_attr') }}">Contact store</a></div>
+  <p class="bu-success-help">Order fulfillment is handled by the merchant. You do not need to pay again.</p>
+ </div>
+</section></div>
+{{ footer }}

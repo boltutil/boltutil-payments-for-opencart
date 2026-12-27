@@ -1,0 +1,82 @@
+/* Native OpenCart payment-method dialog — scoped to BoltUtil only.
+   Other gateways and themes keep their native markup and controls. */
+#modal-payment .form-check:has(> input[value="boltutil.boltutil"]) {
+  display:flex; align-items:center; gap:12px; padding:14px 16px;
+  margin:8px 0 16px; border:1px solid #dce2ea; border-radius:12px;
+  background:#fff; color:#18212e; box-shadow:0 2px 10px #11182708;
+}
+#modal-payment .form-check:has(> input[value="boltutil.boltutil"]:checked) {
+  border-color:#71839c; background:#f8fafc;
+}
+#modal-payment .form-check > input[value="boltutil.boltutil"] {
+  flex:none; width:18px; height:18px; margin:0; accent-color:#18181b;
+}
+#modal-payment .form-check > input[value="boltutil.boltutil"] + label {
+  display:flex; align-items:center; gap:10px; flex:1; min-width:0;
+  font-size:14px; line-height:1.45; font-weight:600; cursor:pointer;
+}
+#modal-payment .form-check > input[value="boltutil.boltutil"] + label::before {
+  content:""; width:34px; height:34px; flex:none; border-radius:9px;
+  background:#18181b url("boltutil-mark.png") center / contain no-repeat;
+}
+#modal-payment .form-check > input[value="boltutil.boltutil"] + label::after {
+  content:""; width:55px; height:28px; flex:none; margin-left:auto;
+  background-image:url("tokens/usdt.svg"),url("tokens/usdc.svg");
+  background-size:26px 26px; background-position:left center,right center;
+  background-repeat:no-repeat;
+}
+/* The duplicate native group heading directly precedes our single-option row. */
+#modal-payment #form-payment-method > p:has(> strong):has(+ .form-check > input[value="boltutil.boltutil"]) {display:none}
+#modal-payment:has(input[value="boltutil.boltutil"]:checked) .modal-content {
+  border-radius:16px; border:1px solid #dce2ea; box-shadow:0 24px 70px #10182829;
+}
+#modal-payment:has(input[value="boltutil.boltutil"]:checked) #button-payment-method {
+  min-height:44px; border-radius:9px; width:100%; background:#18181b;
+  border-color:#18181b; color:white; font-size:14px; font-weight:600;
+}
+#modal-payment:has(input[value="boltutil.boltutil"]:checked) #button-payment-method:hover {
+  background:#30313a; border-color:#30313a;
+}
+#modal-payment .form-check > input[value="boltutil.boltutil"]:focus-visible,
+#modal-payment:has(input[value="boltutil.boltutil"]:checked) #button-payment-method:focus-visible {
+  outline:3px solid #93b4fb; outline-offset:3px;
+}
+@media(max-width:480px) {
+  #modal-payment .form-check:has(> input[value="boltutil.boltutil"]) {padding:12px 10px; gap:8px}
+  #modal-payment .form-check > input[value="boltutil.boltutil"] + label::before {width:30px;height:30px}
+  #modal-payment .form-check > input[value="boltutil.boltutil"] + label::after {width:46px;background-size:22px 22px}
+}
+
+
+/* The method already selected in OpenCart's native payment field.
+   The hidden payment-code input is the native source of truth. */
+#checkout-payment-method fieldset:has(> #input-payment-code[value="boltutil.boltutil"]) > .input-group {
+  border:1px solid #dce2ea; border-radius:12px; overflow:hidden;
+  box-shadow:0 2px 10px #11182708; background:#fff; align-items:stretch;
+}
+#checkout-payment-method fieldset:has(> #input-payment-code[value="boltutil.boltutil"]) > .input-group .input-group-text {
+  border:0; background:#fff; padding:8px 12px;
+}
+#checkout-payment-method fieldset:has(> #input-payment-code[value="boltutil.boltutil"]) > .input-group .input-group-text i {display:none}
+#checkout-payment-method fieldset:has(> #input-payment-code[value="boltutil.boltutil"]) > .input-group .input-group-text::before {
+  content:""; width:32px; height:32px; display:block; border-radius:8px;
+  background:#18181b url("boltutil-mark.png") center / contain no-repeat;
+}
+#checkout-payment-method fieldset:has(> #input-payment-code[value="boltutil.boltutil"]) #input-payment-method {
+  border:0; background:#fff; color:#18212e; font-size:14px; font-weight:600;
+  min-height:48px; padding:10px 6px; box-shadow:none;
+}
+#checkout-payment-method fieldset:has(> #input-payment-code[value="boltutil.boltutil"]) #button-payment-methods {
+  color:#fff; background:#18181b; border:1px solid #18181b;
+  border-radius:8px; align-self:center; margin:6px; padding:9px 16px;
+  font-size:13px; font-weight:600;
+}
+#checkout-payment-method fieldset:has(> #input-payment-code[value="boltutil.boltutil"]) #button-payment-methods:hover {background:#30313a}
+#checkout-payment-method fieldset:has(> #input-payment-code[value="boltutil.boltutil"]) #button-payment-methods:focus-visible,
+#checkout-payment-method fieldset:has(> #input-payment-code[value="boltutil.boltutil"]) #input-payment-method:focus-visible {
+  outline:2px solid #8aabf2; outline-offset:-2px;
+}
+@media(max-width:480px) {
+ #checkout-payment-method fieldset:has(> #input-payment-code[value="boltutil.boltutil"]) > .input-group .input-group-text {padding:8px}
+ #checkout-payment-method fieldset:has(> #input-payment-code[value="boltutil.boltutil"]) #button-payment-methods {padding:8px 10px}
+}

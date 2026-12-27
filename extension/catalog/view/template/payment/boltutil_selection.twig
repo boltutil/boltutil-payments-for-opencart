@@ -1,0 +1,31 @@
+{% macro route_icon(assets, route) %}
+<span class="route-icon" aria-hidden="true"><span class="route-chain route-chain--{{ route.network|e('html_attr') }}"><img src="{{ assets|e('html_attr') }}chains/{{ route.chain_icon|e('html_attr') }}" alt="" width="36" height="36"></span><span class="route-token"><img src="{{ assets|e('html_attr') }}tokens/{{ route.token_icon|e('html_attr') }}" alt="" width="24" height="24"></span></span>
+{% endmacro %}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="theme-color" content="#f5f5f7"><meta name="robots" content="noindex,nofollow"><title>Pay with stablecoins · BoltUtil</title><link rel="stylesheet" href="{{ assets|e('html_attr') }}checkout.css?v=3"></head>
+<body class="checkout-shell"><main class="checkout-wrapper"><section class="checkout-card" aria-labelledby="checkout-title">
+<header class="checkout-header"><div class="brand" aria-label="BoltUtil"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></span><span>BoltUtil</span></div><p class="checkout-promo">USDT &amp; USDC order payments</p><h1 id="checkout-title">Pay with stablecoins</h1></header>
+<div class="checkout-body">
+{% if order_id %}<div class="checkout-amount"><p>Order total</p><div class="checkout-amount-value" dir="ltr"><strong>{{ amount|e }}</strong><span>USD</span></div><p class="invoice-reference">Order #{{ order_id }}</p></div>{% endif %}
+{% if error %}<p class="notice error" role="alert">{{ error|e }}</p>{% endif %}
+{% if applied %}<p class="notice" role="status">This payment has been verified. Do not pay again.</p><a class="primary" href="{{ status_link|e('html_attr') }}">View payment status →</a>
+{% elseif review %}<p class="notice error" role="alert">This payment needs manual review. Do not pay again; contact the merchant with your order number.</p>
+{% elseif fixed or groups %}
+{% if fixed %}<p class="notice">An existing payment is linked to this order. Continue it to avoid paying twice. The token and network stay fixed while the payment is active.</p>{% endif %}
+<form method="post" action="{{ action|e('html_attr') }}"><input type="hidden" name="csrf" value="{{ csrf|e('html_attr') }}">
+{% if fixed %}
+<div class="route-fixed">{{ _self.route_icon(assets,fixed) }}<span><strong>{{ fixed.asset|e }}</strong><small>{{ fixed.network_label|e }}</small></span></div><input type="hidden" name="route_code" value="{{ fixed.key|e('html_attr') }}">
+{% else %}
+<fieldset><legend>Choose an asset and network</legend>
+{% if groups|length > 1 %}<div class="asset-switch" data-asset-switch role="tablist" aria-label="Payment asset" hidden>{% for token, routes in groups %}<button type="button" id="asset-tab-{{ token|lower|e('html_attr') }}" data-asset="{{ token|e('html_attr') }}" role="tab" aria-controls="asset-panel-{{ token|lower|e('html_attr') }}" aria-selected="false" tabindex="-1"><img src="{{ assets|e('html_attr') }}tokens/{{ token|lower|e('html_attr') }}.svg" width="20" height="20" alt=""><span>{{ token|e }}</span></button>{% endfor %}</div>{% endif %}
+{% for token,routes in groups %}<div class="routes" id="asset-panel-{{ token|lower|e('html_attr') }}" data-asset-panel="{{ token|e('html_attr') }}">
+{% for route in routes %}<label class="route"><input required type="radio" name="route_code" value="{{ route.key|e('html_attr') }}">{{ _self.route_icon(assets,route) }}<span class="route-label"><strong>{{ route.asset|e }}</strong><small>{{ route.network_label|e }}</small></span><span class="route-check" aria-hidden="true"></span></label>{% endfor %}
+</div>{% endfor %}
+</fieldset>
+{% endif %}
+<button class="primary" type="submit">{{ fixed ? 'Continue existing payment' : 'Continue to payment' }} <span aria-hidden="true">→</span></button>
+{% if fixed %}<p class="change-hint">Want to use a different network? Wait until the current payment expires. Then check its status and contact the merchant for a new payment if no funds were sent. If you already paid, do not pay again.</p><a class="secondary" href="{{ status_link|e('html_attr') }}">Check payment status</a>{% endif %}
+</form><p class="help">Pay the exact amount on the hosted checkout using its selected network. Confirmation is automatic after verification. Opening or returning to this page does not mark an order paid.</p>
+{% elseif not error %}<p class="notice">No payment routes are available. Contact the merchant.</p>{% endif %}
+<div class="checkout-return"><a class="back" href="{{ back|e('html_attr') }}">← Back to checkout</a></div></div></section>
+<p class="footer">Each order requires a new customer-authorised payment. No automatic debits or module-initiated refunds.</p></main>
+<script src="{{ assets|e('html_attr') }}checkout.js?v=3" defer></script></body></html>
